@@ -69,3 +69,11 @@ for (const [model, file, id, owner, frequency, type, defect, pending, externalUr
   const pathValue = model.includes('IOS') || model.includes('IOS_WAIVER') ? iosPath : xrefTablePath;
   table.insertAdjacentHTML('beforeend', `<tr>${modelCell}<td>${link}</td><td>${owner}</td><td>${frequencyValue}</td><td>${typeValue}</td><td class="path">${pending ? 'TBD' : pathValue}</td></tr>`);
 }
+
+const riskGrid = document.querySelector('.risk-grid');
+const csvCallout = riskGrid.querySelector('.csv-callout');
+const namingAndNotes = riskGrid.lastElementChild;
+const riskColumn = document.createElement('div');
+riskColumn.className = 'risk-column';
+riskGrid.insertBefore(riskColumn, csvCallout);
+riskColumn.append(csvCallout, namingAndNotes);
