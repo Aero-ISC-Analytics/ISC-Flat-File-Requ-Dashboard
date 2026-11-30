@@ -32,7 +32,7 @@ const templates = [
   ['FACT_CUSTOMER_SHORTAGE_PEGGING', 'YSHRTRPT_SAP.txt', '38446672-342D-4222-A490-9574137D2AAB', 'Planning: Clark McClurg', 'Daily', 'Automated'],
   ['FACT_COCKPIT_METRICS', 'EDW_AERO_ISC_COCKPIT_METRICS.csv', null, 'ISC Analytics: Nicole Nasta', 'Weekly', 'Automated', false, false, 'assets/EDW_AERO_ISC_COCKPIT_METRICS.csv'],
   ['XREF_KEYCODE_ORG', 'EDW_AERO_ISC_KEYCODE_ORG.xlsx', '', 'EOPS: Miguel Arvelo-Marales', 'Weekly', 'Automated', false, true],
-  ['XREF_PART_COMMODITY_FAMILY_CODE', 'XREF_PART_FAMILY_CODE.xlsx', null, 'To Be Determined', 'As needed', 'Manual', false, false, 'assets/XREF_PART_FAMILY_CODE.xlsx']
+  ['XREF_PART_COMMODITY_FAMILY_CODE', 'XREF_PART_FAMILY_CODE.xlsx', null, 'TBD', 'As needed', 'Manual', false, false, 'assets/XREF_PART_FAMILY_CODE.xlsx']
 ];
 
 const frequencyNotes = {
