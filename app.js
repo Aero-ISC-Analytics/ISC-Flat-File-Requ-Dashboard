@@ -32,7 +32,7 @@ const templates = [
   ['FACT_CUSTOMER_SHORTAGE_PEGGING', 'YSHRTRPT_SAP.txt', '38446672-342D-4222-A490-9574137D2AAB', 'Planning: Clark McClurg', 'Daily', 'Automated'],
   ['FACT_COCKPIT_METRICS', 'EDW_AERO_ISC_COCKPIT_METRICS.csv', null, 'ISC Analytics: Nicole Nasta', 'Weekly', 'Automated', false, false, 'assets/EDW_AERO_ISC_COCKPIT_METRICS.csv'],
   ['XREF_KEYCODE_ORG', 'EDW_AERO_ISC_KEYCODE_ORG.xlsx', '', 'EOPS: Miguel Arvelo-Marales', 'Weekly', 'Automated', false, true],
-  ['XREF_PART_COMMODITY_FAMILY_CODE', 'XREF_PART_FAMILY_CODE.xlsx', null, 'TBD', 'As needed', 'Manual', false, false, 'assets/XREF_PART_FAMILY_CODE.xlsx']
+  ['XREF_PART_COMMODITY_FAMILY_CODE', 'XREF_PART_FAMILY_CODE.xlsx', null, 'To Be Determined', 'As needed', 'Manual', false, false, 'assets/XREF_PART_FAMILY_CODE.xlsx']
 ];
 
 const frequencyNotes = {
@@ -68,70 +68,4 @@ for (const [model, file, id, owner, frequency, type, defect, pending, externalUr
   renderedModels.add(model);
   const pathValue = model.includes('IOS') || model.includes('IOS_WAIVER') ? iosPath : xrefTablePath;
   table.insertAdjacentHTML('beforeend', `<tr>${modelCell}<td>${link}</td><td>${owner}</td><td>${frequencyValue}</td><td>${typeValue}</td><td class="path">${pending ? 'TBD' : pathValue}</td></tr>`);
-}
-
-const defectSection = document.querySelector('#defects');
-if (defectSection) {
-  defectSection.insertAdjacentHTML('beforebegin', `
-    <section id="ad-hoc-ticket" class="ad-hoc-section">
-      <div class="section-shell ad-hoc-grid">
-        <div>
-          <h2>Submit an Ad-Hoc Ticket</h2>
-          <p>For any service requests like ad-hoc job run or enhancements for ops team you can use below.</p>
-          <a class="button" href="https://honeywellaerospace.service-now.com/itdirect?id=sc_cat_item&amp;sys_id=9716695bdbc20f4092773220ad9619e3" target="_blank" rel="noopener">Analytics Applications - IT Direct</a>
-          <h3>Complete the request</h3>
-          <ul class="ticket-steps">
-            <li><strong>Requested for:</strong> Your name</li>
-            <li><strong>Application:</strong> Analytics</li>
-            <li><strong>SBG:</strong> AERO</li>
-            <li><strong>Application:</strong> Snowflake Gov Cloud - Prod</li>
-            <li><strong>Function:</strong> ISC</li>
-            <li><strong>Request type:</strong> Service Request</li>
-            <li><strong>Description:</strong> State the request, flat-file name, and MoveIT-to-Snowflake action.</li>
-          </ul>
-        </div>
-        <aside class="ad-hoc-image-wrap">
-          <figure class="instruction-image">
-            <img src="assets/Screenshot 2026-09-03 145451.png" alt="Analytics Applications IT Direct request form with the required Ad-Hoc ticket selections" onerror="this.closest('.ad-hoc-image-wrap').hidden = true">
-            <figcaption>Complete the request using the selections shown.</figcaption>
-          </figure>
-        </aside>
-      </div>
-    </section>
-  `);
-}
-
-document.querySelectorAll('.instruction-image img').forEach((image) => {
-  image.addEventListener('error', () => {
-    image.closest('.instruction-image').hidden = true;
-  });
-});
-
-const csvCallout = document.querySelector('.csv-callout');
-const namingHeading = [...document.querySelectorAll('.risk-grid h3')].find((heading) => heading.textContent.trim() === 'NAMING CONVENTIONS:');
-if (csvCallout && namingHeading) {
-  const namingList = namingHeading.nextElementSibling;
-  const namingBlock = document.createElement('div');
-  namingBlock.className = 'naming-block';
-  namingBlock.append(namingHeading, namingList);
-
-  const finalNotesHeading = [...document.querySelectorAll('.risk-grid h3')].find((heading) => heading.textContent.trim() === 'FINAL NOTES:');
-  if (finalNotesHeading && finalNotesHeading !== namingHeading) {
-    const notesList = finalNotesHeading.nextElementSibling;
-    if (notesList && notesList.tagName === 'UL') {
-      const finalNotesBlock = document.createElement('div');
-      finalNotesBlock.className = 'final-notes-block';
-      finalNotesBlock.append(finalNotesHeading, notesList);
-
-      const filePathFigure = document.querySelector('#rules .instruction-image');
-      if (filePathFigure) {
-        filePathFigure.classList.add('file-path-figure');
-        finalNotesBlock.append(filePathFigure);
-      }
-
-      namingBlock.append(finalNotesBlock);
-    }
-  }
-
-  csvCallout.append(namingBlock);
 }
