@@ -10,6 +10,7 @@ const templates = [
   ['XREF_ALLOCATION_RATES', 'EDW_AERO_ISC_XREF_AMR_ALLOCATION_RATES.xlsx', '4BC4017C-98F9-48EF-ADC7-CE446C26D282', 'Finance: Lino Rivera / Amanda Picha', 'Yearly', 'Manual'],
   ['XREF_NON_SAP_SITES', 'EDW_AERO_ISC_XREF_NON_SAP_SITES.xlsx', '2B881EC8-183C-4B39-98CE-FBC1747CCC10', 'Finance: David Padineant', 'Monthly', 'Manual'],
   ['XREF_AGED_WIP_TRACKER', 'EDW_AERO_ISC_XREF_AGED_WIP_TRACKER.xlsx', '61BE0FC3-5911-4056-AA77-E9C73B922DD5', 'Finance: Camryn Gray', 'Yearly', 'Manual'],
+  ['XREF_IOS_BURDEN', 'EDW_AERO_XREF_ISC_BURDEN_RATE.xlsx', null, 'Finance: Jesse Jirousek', 'Yearly', 'Manual'],
   ['XREF_IOS_DEMAND', 'EDW_AERO_XREF_ISC_GPD_DEAMND.xlsx', '23EA3043-E41A-4757-9FC2-97C517C531FA', 'Finance: Jesse Jirousek', 'Quarterly', 'Manual', true],
   ['XREF_IOS_DEMAND', 'EDW_AERO_XREF_ISC_SPEX_DEAMND.xlsx', '221D31B6-5575-4B5D-A1DA-A78B3E68F611', 'Finance: Jesse Jirousek', 'Quarterly', 'Manual', true],
   ['XREF_IOS_DEMAND', 'EDW_AERO_XREF_ISC_SERVIGISTICS_DEAMND.xlsx', '264382FB-472A-4A5F-A49C-1BA10E19C04E', 'Finance: Jesse Jirousek', 'Quarterly', 'Manual', true],
@@ -41,6 +42,7 @@ const frequencyNotes = {
   'EDW_AERO_ISC_XREF_AMR_ALLOCATION_RATES.xlsx': 'January',
   'EDW_AERO_ISC_XREF_NON_SAP_SITES.xlsx': 'NLT Fiscal Day 9',
   'EDW_AERO_ISC_XREF_AGED_WIP_TRACKER.xlsx': 'Q1: Mar 15',
+  'EDW_AERO_XREF_ISC_BURDEN_RATE.xlsx': 'Around Dec 15',
   'EDW_AERO_XREF_ISC_GPD_DEAMND.xlsx': 'EOW wk 1 of mo. 2 of qtr',
   'EDW_AERO_XREF_ISC_SPEX_DEAMND.xlsx': 'EOW wk 1 of mo. 2 of qtr',
   'EDW_AERO_XREF_ISC_SERVIGISTICS_DEAMND.xlsx': 'EOW wk 1 of mo. 2 of qtr',
@@ -49,6 +51,12 @@ const frequencyNotes = {
   'PAYMENT_CALENDAR_AERO.xlsx': 'October',
   'EDW_AERO_ISC_DOLPHIN_AP_HOLIDAY_CALENDAR.xlsx': 'Around Dec 15',
   'EDW_AERO_ISC_AOP_METRIC_INVENTORY.xlsx': 'Around Dec 15'
+};
+
+const displayFileNames = {
+  'EDW_AERO_ISC_XREF_AMR_ALLOCATION_RATES.xlsx': 'EDW_AERO_ISC_XREF_AMR_ALLOCATION.csv',
+  'EDW_AERO_ISC_VMISignedvaTargetedData.xlsx': 'EDW_AERO_ISC_VMISignedvsTargetedData.csv',
+  'EDW_AERO_ISC_COCKPIT_METRICS.csv': 'CockpitDataExport.csv'
 };
 
 const xrefTablePath = '/Distribution / CORP / EDW_GENERAL / LANDING / ISC / XREF_TABLES';
@@ -60,7 +68,7 @@ for (const [model, file, id, owner, frequency, type, defect, pending, externalUr
   const csvUrl = csvAssetPath(file);
   const localAssetUrl = externalUrl ? externalUrl.replace(/\.xlsx$/i, '.csv').replace(/^assets\//, 'assets/template-csv/') : null;
   const url = localAssetUrl || csvUrl;
-  const displayFile = model === 'XREF_ISC_IOS_WAIVER' ? 'EDW_AERO_XREF_ISC_IOS_WAIVER.csv' : file.replace(/\.xlsx$/i, '.csv');
+  const displayFile = displayFileNames[file] || (model === 'XREF_ISC_IOS_WAIVER' ? 'EDW_AERO_XREF_ISC_IOS_WAIVER.csv' : file.replace(/\.xlsx$/i, '.csv'));
   const link = !url ? `<span class="template-link pending">${displayFile}</span>` : `<a class="template-link${pending ? ' pending' : ''}" href="${url}" download="${displayFile}">${displayFile}</a>`;
   const typeValue = defect ? `<span class="type-with-indicator">${type}<span class="defect-dot defect-inline" aria-label="Defect report available"></span></span>` : type;
   const frequencyValue = frequencyNotes[file] ? `${frequency}<small class="frequency-note">${frequencyNotes[file]}</small>` : frequency;
