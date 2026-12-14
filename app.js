@@ -33,7 +33,7 @@ const templates = [
   ['XREF_CUSTOMER_SHORTAGE_PEGGING', 'YSHRTRPT_SAP.txt', '38446672-342D-4222-A490-9574137D2AAB', 'Planning: Clark McClurg', 'Daily', 'Automated'],
   ['FACT_COCKPIT_METRICS', 'EDW_AERO_ISC_COCKPIT_METRICS.csv', null, 'ISC Analytics: Nicole Nasta', 'Weekly', 'Automated', false, false, 'assets/EDW_AERO_ISC_COCKPIT_METRICS.csv'],
   ['XREF_PART_COMMODITY_FAMILY_CODE', 'XREF_PART_FAMILY_CODE.xlsx', null, 'TBD', 'As needed', 'Manual', false, false, 'assets/XREF_PART_FAMILY_CODE.xlsx']
-];
+['EDW_AERO_ISC_SHIPMENT_EXCLUSION', 'EDW_AERO_ISC_SHIPMENT_EXCLUSION.csv', null, 'ISC Analytics: Christian Arce', 'As needed', 'Manual'],];
 
 const frequencyNotes = {
   'EDW_AERO_ISC_XREF_SBU_FGI_RECLASS.xlsx': 'After 10 WD of Jan',
